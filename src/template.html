@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天气生成器 · Weather Generator</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <button class="jump-btn" id="toPreview">↑ 返回天气预览</button>
+    <div class="brand">
+      <div class="brand-logo">◉</div>
+      <div><h1>天气生成器</h1><p>Weather Generator</p></div>
+    </div>
+    <p class="tagline">一套绝对不准的天气预报生成器，不能用于任何参考，仅供娱乐。基准环境数据取自 NASA / ESA / CMSA 等任务资料，逐日天气为在平均态与环流模型之上的示意性推演。</p>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">01</span><span class="sec-t">界面样式</span><span class="sec-x">7 套版式</span></div>
+      <div class="skins" id="skinList"></div>
+      <label class="chk"><input type="checkbox" id="scienceChk"> 显示科学详情卡（大气成分 / 环境提示）</label>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">02</span><span class="sec-t">星球与地点</span><span class="sec-x" id="locCount"></span></div>
+      <div class="groups" id="groups"></div>
+      <div class="loc-list" id="locList"></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">03</span><span class="sec-t">预报推演</span></div>
+      <div class="opts">
+        <button class="opt primary" id="reroll">↻ 换一组预报</button>
+        <button class="opt" id="randomBtn">◈ 随机星球</button>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">04</span><span class="sec-t">模拟时间（地球）</span><span class="sec-x">换算星球季节</span></div>
+      <input type="datetime-local" id="dtInput" class="dt">
+      <div class="month-chips" id="monthChips"></div>
+      <div class="opts" style="margin-top:9px"><button class="opt" id="realtimeBtn">↺ 跟随地球实时</button></div>
+      <div class="time-ctx" id="timeCtx"></div>
+    </section>
+
+    <div class="science">
+      <h4><span>◈</span> 数据依据与说明</h4>
+      <p>温度、气压、大气成分、风速与典型现象取自行星事实表、空间站工程手册与探测器实测；开启"科学详情"后追加轨道、密度、反照率、辐照度等专业参数卡；逐日数值按各天体已知昼夜 / 季节波动幅度做小幅确定性推演，不代表真实观测预报。地点按太阳系结构分组、组内按日心距由近及远排序。</p>
+      <div class="src">当前依据：<span id="srcText"></span><br><span id="srcNote"></span></div>
+    </div>
+    <div class="p-foot">界面版式为风格化模拟，仅用于创意展示；品牌与系统名称仅作风格指代，非官方界面或授权产品</div>
+    <div class="p-ver">
+      <div class="pv-head"><span class="pv-tag">BETA</span><b>v1.0.0-beta.3</b></div>
+      <div class="pv-row"><span>作者</span><span>Marigot</span></div>
+      <div class="pv-row"><span>反馈</span><a href="mailto:msamaovo@163.com">msamaovo@163.com</a></div>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="stage-bar">
+      <h2>天气预览</h2>
+      <span class="crumb" id="crumb"></span>
+      <span class="pill" id="pill"></span>
+      <div class="right">
+        <button class="tbtn" id="expandBtn">▼ 下滑查看完整天气</button>
+        <button class="tbtn" id="jsonBtn">导出数据</button>
+        <button class="tbtn" id="snapBtn">截图</button>
+        <button class="tbtn" id="shotBtn">导出完整图片</button>
+      </div>
+    </div>
+    <div class="canvas" id="canvas"><div class="device-holder" id="deviceHolder"></div></div>
+    <div class="stage-foot"><span>◈ 屏幕内滚动 / 拖拽，或任意处滚动鼠标，即可下拉查看完整天气</span><span>·</span><span>也可点击右上「下滑查看完整天气」</span></div>
+  </main>
+</div>
+<div class="save-sheet" id="saveSheet">
+  <div class="save-sheet-inner">
+    <div class="save-sheet-tip">长按图片保存到相册，或点下方「下载图片」</div>
+    <img id="saveImg" alt="天气图片">
+    <div class="save-sheet-btns">
+      <button class="tbtn" id="saveDownload">下载图片</button>
+      <button class="tbtn" id="saveClose">关闭</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>/*__ASSETS__*/</script>
+<script>/*__DATA__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

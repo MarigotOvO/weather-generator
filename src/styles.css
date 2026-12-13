@@ -1,0 +1,748 @@
+/* ============ 基础 ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --panel:#0b0e14; --panel2:#121722; --line:rgba(255,255,255,.09);
+  --txt:#eef1f7; --dim:#8b94a7; --gold:#f0b45c; --gold2:#ff8a3c;
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+}
+html,body{height:100%}
+body{background:#07090e;color:var(--txt);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow:hidden}
+button,select,input{font-family:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:6px}
+::-webkit-scrollbar-track{background:transparent}
+
+.app{display:flex;height:100vh;width:100vw}
+
+/* ============ 左侧控制台 ============ */
+.panel{width:352px;flex:none;height:100%;overflow-y:auto;background:linear-gradient(165deg,#111722 0%,#0b0e14 55%,#0a0b10 100%);border-right:1px solid var(--line);position:relative;z-index:5;padding:26px 22px 30px}
+.panel:before{content:"";position:absolute;top:-160px;left:-100px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(240,180,92,.13),transparent 70%);pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.brand-logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,#ffc76b,#e2662d);display:grid;place-items:center;box-shadow:0 6px 24px rgba(240,140,50,.3);font-size:21px}
+.brand h1{font-size:17px;font-weight:600;letter-spacing:.4px}
+.brand p{font-size:10.5px;color:var(--dim);letter-spacing:1.5px;margin-top:2px;text-transform:uppercase}
+.tagline{font-size:12px;color:var(--dim);line-height:1.7;margin:14px 0 24px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.sec{margin-bottom:24px}
+.sec-h{display:flex;align-items:baseline;gap:9px;margin-bottom:12px}
+.sec-n{font-size:10px;color:var(--gold);font-weight:700;letter-spacing:1.2px}
+.sec-t{font-size:13px;font-weight:600}
+.sec-x{font-size:10.5px;color:var(--dim);margin-left:auto}
+
+.skins{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.skin{display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.035);text-align:left;min-width:0}
+.skin:hover{background:rgba(255,255,255,.075);transform:translateY(-1px)}
+.skin.on{border-color:rgba(240,180,92,.7);background:linear-gradient(135deg,rgba(240,180,92,.18),rgba(255,120,50,.07));box-shadow:0 0 0 1px rgba(240,180,92,.18) inset}
+.skin-ic{width:32px;height:32px;flex:none;border-radius:9px;overflow:hidden;display:grid;place-items:center;background:rgba(255,255,255,.075);color:rgba(255,255,255,.86);box-shadow:0 2px 9px rgba(0,0,0,.28)}
+.skin-ic .sx{font-size:13px;font-weight:700;letter-spacing:-.3px;line-height:1}
+.skin.on .skin-ic{background:linear-gradient(140deg,#ffc76b,#e2662d);color:#241307;box-shadow:0 0 0 2px rgba(240,180,92,.9),0 2px 9px rgba(0,0,0,.3)}
+.skin-tx{flex:1;min-width:0}
+.skin b{display:block;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skin small{display:block;font-size:9px;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.1px}
+
+.groups{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.group{padding:6px 11px;border-radius:20px;font-size:11px;border:1px solid var(--line);color:var(--dim);background:rgba(255,255,255,.03);}
+.group.on{color:#1a1207;background:linear-gradient(135deg,#ffc76b,#ef9a3d);border-color:transparent;font-weight:600}
+.loc-list{display:flex;flex-direction:column;gap:5px;max-height:232px;overflow-y:auto;padding-right:3px}
+.loc{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;border:1px solid transparent;background:rgba(255,255,255,.03);text-align:left;}
+.loc:hover{background:rgba(255,255,255,.07)}
+.loc.on{border-color:rgba(240,180,92,.55);background:rgba(240,180,92,.11)}
+.loc-dot{width:24px;height:24px;border-radius:50%;flex:none;box-shadow:inset -4px -3px 8px rgba(0,0,0,.45),0 0 10px rgba(255,255,255,.06)}
+.loc b{font-size:11.5px;font-weight:600;display:block}
+.loc small{font-size:9.5px;color:var(--dim);display:block;margin-top:1px}
+.loc-t{font-size:10.5px;color:var(--gold);margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.opts{display:flex;gap:8px;margin-bottom:10px}
+.opt{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.035);font-size:11px;text-align:center}
+.opt:hover{background:rgba(255,255,255,.09)}
+.opt.primary{background:linear-gradient(135deg,#ffc76b,#e2662d);color:#201206;font-weight:700;border-color:transparent}
+.range-row{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--dim);margin-top:12px}
+.range-row input[type=range]{flex:1;accent-color:var(--gold);height:3px}
+.range-row b{color:var(--txt);font-size:11px;min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.chk{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--dim);margin-top:11px;cursor:pointer}
+.chk input{accent-color:var(--gold)}
+.dt{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.045);font-size:11.5px;color-scheme:dark}
+.dt:focus{outline:none;border-color:rgba(240,180,92,.6)}
+.month-chips{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:9px}
+.mchip{padding:6px 0;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:10.5px;color:var(--dim);}
+.mchip:hover{background:rgba(255,255,255,.09)}
+.mchip.on{background:linear-gradient(135deg,#ffc76b,#ef9a3d);color:#201206;font-weight:700;border-color:transparent}
+.time-ctx{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(240,180,92,.07);border:1px solid rgba(240,180,92,.18);font-size:10.5px;line-height:1.85;color:#c9d0df}
+
+.science{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);padding:13px 14px;margin-bottom:16px}
+.science h4{font-size:11.5px;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.science h4 span{color:var(--gold)}
+.science p{font-size:10.5px;line-height:1.8;color:var(--dim)}
+.science .src{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);color:#b9c2d2;font-size:10px;line-height:1.7}
+.p-foot{font-size:10px;color:#5d6678;line-height:1.7}
+.p-ver{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:10px;line-height:1.85;color:var(--dim)}
+.pv-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.pv-tag{padding:2px 7px;border-radius:5px;background:rgba(240,180,92,.13);border:1px solid rgba(240,180,92,.32);color:var(--gold);font-size:9px;font-weight:700;letter-spacing:1px}
+.pv-head b{font-size:12px;font-weight:600;color:#c3cbdb;letter-spacing:.4px;font-variant-numeric:tabular-nums}
+.pv-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pv-row>span:first-child{color:#5d6678;flex:none}
+.pv-row a{color:#c8a76c;text-decoration:none;border-bottom:1px dotted rgba(200,167,108,.5)}
+.pv-row a:hover{color:var(--gold)}
+
+/* ============ 右侧舞台 ============ */
+.stage{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;position:relative;background:radial-gradient(ellipse at 50% 40%,#1b2230 0%,#0d1119 55%,#080a10 100%)}
+.stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.35) 50%,transparent),radial-gradient(1px 1px at 78% 12%,rgba(255,255,255,.3) 50%,transparent),radial-gradient(1px 1px at 34% 76%,rgba(255,255,255,.25) 50%,transparent),radial-gradient(1.5px 1.5px at 88% 62%,rgba(255,220,170,.4) 50%,transparent),radial-gradient(1px 1px at 60% 32%,rgba(255,255,255,.2) 50%,transparent);pointer-events:none}
+.stage-bar{height:60px;flex:none;display:flex;align-items:center;gap:14px;padding:0 26px;border-bottom:1px solid var(--line);position:relative;z-index:2;background:rgba(10,13,20,.5);backdrop-filter:blur(12px)}
+.stage-bar h2{font-size:13px;font-weight:600;letter-spacing:.3px}
+.stage-bar .crumb{font-size:11px;color:var(--dim)}
+.pill{padding:5px 11px;border-radius:20px;background:rgba(240,180,92,.12);border:1px solid rgba(240,180,92,.3);color:var(--gold);font-size:10.5px}
+.stage-bar .right{margin-left:auto;display:flex;gap:8px}
+.tbtn{padding:7px 13px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.045);font-size:11px;}
+.tbtn:hover{background:rgba(255,255,255,.12)}
+.canvas{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;padding:22px}
+.canvas:after{content:"";position:absolute;bottom:26px;width:min(560px,60%);height:60px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);filter:blur(18px);pointer-events:none;z-index:0}
+.device-holder{position:relative;z-index:1;transform:scale(var(--zoom,1));transform-origin:center center;}
+.stage-foot{height:36px;flex:none;display:flex;align-items:center;justify-content:center;gap:16px;font-size:10px;color:#69728a;position:relative;z-index:2}
+
+/* ============ 设备外框 ============ */
+.device{position:relative;background:#000;border-radius:48px;padding:9px;box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.14),0 0 0 5px #0a0a0c,0 0 0 6px rgba(255,255,255,.06);flex:none}
+.device .screen{position:relative;width:100%;height:100%;border-radius:40px;overflow:hidden;background:#000}
+.skin-iphone{width:392px;height:846px}
+.skin-ipad{width:920px;height:690px;border-radius:34px;padding:13px}
+.skin-ipad .screen{border-radius:23px}
+.skin-xiaomi{width:392px;height:850px;border-radius:44px}
+.skin-xiaomi .screen{border-radius:36px}
+.skin-vivo{width:392px;height:852px;border-radius:42px}
+.skin-vivo .screen{border-radius:34px}
+.skin-oppo{width:390px;height:846px;border-radius:46px}
+.skin-oppo .screen{border-radius:38px}
+.notch{position:absolute;top:19px;left:50%;transform:translateX(-50%);width:112px;height:31px;border-radius:20px;background:#000;z-index:40}
+.punch{position:absolute;top:17px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#050508;box-shadow:0 0 0 2px rgba(0,0,0,.6);z-index:40}
+.home-bar{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:126px;height:5px;border-radius:5px;background:rgba(255,255,255,.72);z-index:40;opacity:.8}
+.skin-ipad .home-bar{width:190px;height:4px;bottom:5px}
+.device-tag{position:absolute;top:-34px;left:0;font-size:11px;color:#8d97ab;letter-spacing:.5px}
+.device-tag b{color:var(--gold);font-weight:600}
+
+/* ============ 天气 UI 通用 ============ */
+.w-root{--sky1:#333;--sky2:#666;--sky3:#999;--cloud:#fff;--ridge:#222;--ridge2:#444;--glow:#fff;--accent:#ffb43c;--ink:#fff;--grain:rgba(255,255,255,.2);position:absolute;inset:0;color:var(--ink);font-family:var(--font);overflow:hidden;-webkit-font-smoothing:antialiased}
+.w-bg{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 52%,var(--sky3) 100%)}
+.bg-glow{position:absolute;left:50%;top:34%;width:130%;height:70%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,var(--glow) 0%,transparent 62%);opacity:.52;filter:blur(16px)}
+.bg-stars{position:absolute;inset:0;opacity:.7;background-image:radial-gradient(1.2px 1.2px at 8% 9%,#fff 50%,transparent),radial-gradient(1px 1px at 22% 26%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 41% 7%,#fff 50%,transparent),radial-gradient(1px 1px at 63% 18%,#fff 50%,transparent),radial-gradient(1.3px 1.3px at 82% 6%,#fff 50%,transparent),radial-gradient(1px 1px at 93% 30%,#fff 50%,transparent),radial-gradient(1px 1px at 13% 45%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 72% 38%,#fff 50%,transparent)}
+.bg-cloud{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 40% 40%,var(--cloud) 0%,transparent 68%);filter:blur(26px);opacity:.72;mix-blend-mode:screen;}
+.bg-ridge{position:absolute;left:-5%;right:-5%;bottom:0;width:110%;height:44%}
+.bg-ridge svg{width:100%;height:100%;display:block}
+.bg-terrain{position:absolute;left:-5%;right:-5%;bottom:0;width:110%;height:46%;object-fit:cover;object-position:center bottom;opacity:.92;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.18) 7%,rgba(0,0,0,.62) 17%,#000 32%,#000 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.18) 7%,rgba(0,0,0,.62) 17%,#000 32%,#000 100%)}
+.bg-craft{position:absolute;left:50%;top:2%;bottom:auto;height:94%;width:auto;max-width:120%;transform:translateX(-50%);object-fit:contain;opacity:.6;pointer-events:none;filter:drop-shadow(0 8px 26px rgba(0,0,0,.6))}
+.bg-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 30%,transparent 55%,rgba(0,0,0,.32))}
+.bg-particles{position:absolute;inset:-30% -10%;background-image:repeating-linear-gradient(72deg,var(--grain) 0 1px,transparent 1px 9px);opacity:.28;}
+.bg-particles.dust{background-image:radial-gradient(1.5px 1.5px at 20% 20%,var(--grain) 50%,transparent),radial-gradient(1.5px 1.5px at 70% 60%,var(--grain) 50%,transparent),radial-gradient(2px 2px at 45% 85%,var(--grain) 50%,transparent);background-size:90px 90px;opacity:.5;}
+.bg-lava{position:absolute;left:0;right:0;bottom:0;height:14%;background:linear-gradient(0deg,#ff5a12,rgba(255,120,20,.1));filter:blur(14px);opacity:.75;}
+/* 柔和云带：使用大尺度径向渐变 + 模糊，避免 repeating-linear-gradient 产生硬横纹 */
+.bg-bands{position:absolute;inset:0;opacity:.7;filter:blur(12px);
+  background:
+    radial-gradient(ellipse 140% 13% at 50% 16%,rgba(255,255,255,.10),transparent 72%),
+    radial-gradient(ellipse 130% 9% at 28% 40%,rgba(0,0,0,.11),transparent 74%),
+    radial-gradient(ellipse 150% 12% at 72% 63%,rgba(255,255,255,.07),transparent 72%),
+    radial-gradient(ellipse 120% 9% at 38% 87%,rgba(0,0,0,.13),transparent 74%)}
+
+.w-scroll{position:relative;height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.5) transparent;padding-bottom:56px;overscroll-behavior:contain;user-select:none;cursor:grab}
+.w-scroll:active{cursor:grabbing}
+.w-scroll::-webkit-scrollbar{width:5px}
+.w-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.45);border-radius:5px}
+.w-status{height:46px;display:flex;align-items:center;justify-content:space-between;padding:12px 26px 0;font-size:13.5px;font-weight:600;letter-spacing:.2px;position:relative;z-index:5;font-variant-numeric:tabular-nums}
+.w-status .st-r{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600}
+.st-ico{display:inline-flex;align-items:center;gap:2px}
+.batt{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:13px;border-radius:4px;background:rgba(255,255,255,.9);color:#101010;font-size:9.5px;font-weight:800;padding:0 3px}
+.batt.out{border:1.4px solid rgba(255,255,255,.85);background:transparent;color:inherit}
+.batt.out:after{content:"";position:absolute;right:-3px;width:2px;height:5px;background:rgba(255,255,255,.85);border-radius:0 2px 2px 0}
+.w-actions{position:absolute;top:52px;right:18px;display:flex;gap:2px;z-index:6;font-size:22px;font-weight:300;line-height:1}
+.w-actions span{width:32px;height:32px;display:grid;place-items:center;opacity:.9}
+.w-body{position:relative;z-index:4;padding:0 22px}
+.w-city{font-size:22px;font-weight:600;letter-spacing:.5px}
+.w-city-en{font-size:11px;opacity:.68;margin-top:3px;letter-spacing:.4px}
+.w-loc{font-size:12px;opacity:.8;margin-top:5px;display:flex;align-items:center;gap:4px}
+.w-temp{font-weight:200;letter-spacing:-3.5px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.w-temp .t-cjk{font-size:.7em;font-weight:400;letter-spacing:0;opacity:.9;position:relative;top:-.03em;line-height:1}
+.w-temp sup{font-size:.36em;vertical-align:top;letter-spacing:0;position:relative;top:.14em;font-weight:300}
+.w-temp small{font-size:.22em;letter-spacing:0;font-weight:300;opacity:.85;position:relative;top:-1.5em;left:.2em}
+.w-cond{font-size:15px;font-weight:500;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.w-cond .hl{opacity:.85}
+.w-hilo{font-size:14px;opacity:.9;font-variant-numeric:tabular-nums}
+.w-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:20px;background:rgba(20,16,8,.32);backdrop-filter:blur(10px);font-size:11.5px;border:1px solid rgba(255,255,255,.1)}
+.chip svg{width:13px;height:13px}
+.w-card{background:rgba(20,17,10,.36);border:1px solid rgba(255,255,255,.11);border-radius:22px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);padding:16px 16px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.w-ctitle{font-size:11.5px;opacity:.72;margin-bottom:12px;display:flex;align-items:center;gap:6px;letter-spacing:.3px}
+.w-ctitle svg{width:13px;height:13px;flex:none}
+.w-loc svg{width:12px;height:12px;flex:none}
+.w-fill{min-height:100%;display:flex;flex-direction:column}
+.push{margin-top:auto}
+.w-frow{display:flex;align-items:center;gap:9px;min-height:42px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.09)}
+.w-frow:last-child{border-bottom:0}
+.f-day{width:42px;flex:none;font-weight:500}
+.f-cond{width:66px;flex:none;font-size:12px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-icon{width:24px;height:24px;flex:none;display:grid;place-items:center;opacity:.95}
+.f-icon svg{width:20px;height:20px}
+.f-hi,.f-lo{width:48px;flex:none;text-align:right;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.f-lo{opacity:.72}
+.w-bar{flex:1;min-width:36px;height:4px;border-radius:4px;background:rgba(255,255,255,.24);position:relative;overflow:visible}
+.w-bar i{position:absolute;top:0;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),#ff7a30);box-shadow:0 0 8px rgba(255,160,60,.35)}
+.w-bar i b{position:absolute;top:50%;width:7px;height:7px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 4px rgba(0,0,0,.45)}
+.f-pop{display:none;width:34px;flex:none;text-align:right;font-size:11px;opacity:.62;font-variant-numeric:tabular-nums}
+.pro-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.pro-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:9.8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.09);line-height:1.4}
+.pro-row span{opacity:.65;white-space:nowrap}
+.pro-row b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums;opacity:.95}
+.pro-note{font-size:8.8px;opacity:.48;margin-top:9px;line-height:1.5}
+.w-bar i.cold{background:linear-gradient(90deg,#7fb6ff,#a9d8ff)}
+.w-more{margin-top:12px;width:100%;padding:13px;border-radius:16px;background:rgba(255,255,255,.13);font-size:13px;font-weight:500;border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+.w-more:hover{background:rgba(255,255,255,.2)}
+.w-source{font-size:9.5px;opacity:.52;line-height:1.75;padding:4px 22px 26px;position:relative;z-index:4;overflow-wrap:anywhere}
+.w-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:11px 10px;backdrop-filter:blur(12px)}
+.metric .mk{font-size:10px;opacity:.7;display:flex;align-items:center;gap:5px}
+.metric .mk svg{width:12px;height:12px}
+.metric .mv{font-size:14px;font-weight:600;margin-top:6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.3}
+.metric .ms{font-size:9.5px;opacity:.65;margin-top:2px;line-height:1.4}
+.w-hourly{display:flex;gap:0;overflow:hidden;border-top:1px solid rgba(255,255,255,.16);padding-top:12px}
+.hour{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px}
+.hour svg{width:21px;height:21px}
+.hour .ht{opacity:.72;font-size:11px}
+.hour .hv{font-weight:600;font-variant-numeric:tabular-nums}
+.w-atmos{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;align-items:start}
+.atmos-ring{width:74px;height:74px;border-radius:50%;background:conic-gradient(rgba(255,255,255,.17) 0 100%);position:relative;margin:2px auto 10px}
+.ring-hole{position:absolute;inset:17px;border-radius:50%;background:rgba(18,16,12,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.1;color:#fff}
+.ring-hole b{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ring-hole small{font-size:7.5px;opacity:.7;margin-top:2px;white-space:nowrap}
+.atmos-list{font-size:10.5px;line-height:1.85}
+.atmos-list div{display:flex;justify-content:space-between;gap:6px;opacity:.9}
+.atmos-list div>span:first-child{display:flex;align-items:baseline;gap:5px;min-width:0}
+.atmos-list .dot{width:7px;height:7px;border-radius:50%;flex:none;display:inline-block;transform:translateY(-1px)}
+.atmos-list span:last-child{font-variant-numeric:tabular-nums;opacity:.8;white-space:nowrap}
+.atmos-note{font-size:9px;line-height:1.55;opacity:.55;margin-top:7px}
+.side-note{background:rgba(255,255,255,.08);border-radius:14px;padding:11px;font-size:10.5px;line-height:1.7}
+.side-note b{display:block;font-size:11px;margin-bottom:5px}
+.side-note .play{display:inline-block;width:15px;height:15px;border-radius:50%;background:var(--accent);color:#2a1605;text-align:center;line-height:15px;font-size:9px;margin-right:5px;font-weight:800}
+.w-life{display:flex;gap:8px}
+.w-life div{flex:1;text-align:center;background:rgba(255,255,255,.08);border-radius:14px;padding:10px 4px;font-size:10px;line-height:1.6}
+.w-life b{display:block;font-size:12px;font-weight:600;margin-top:2px}
+.w-dots{display:flex;gap:5px;align-items:center;margin-top:7px}
+.w-dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.4)}
+.w-dots i.on{background:#fff;width:12px;border-radius:4px}
+.w-gps{font-size:11.5px;opacity:.8;display:flex;align-items:center;gap:5px;margin-top:7px}
+.w-gps svg{width:11px;height:11px}
+/* 右下角淡色数据来源 / 结束标记 / 时间换算条 */
+.w-end{text-align:center;font-size:10px;opacity:.5;padding:16px 20px 8px;position:relative;z-index:4}
+.batt-ios{position:relative;width:25px;height:12px;border:1.4px solid currentColor;border-radius:3.5px;display:inline-flex;align-items:center;padding:1.5px;opacity:.9}
+.batt-ios:after{content:"";position:absolute;right:-3.5px;width:2px;height:5px;background:currentColor;border-radius:0 2px 2px 0;opacity:.6}
+.batt-ios i{height:100%;background:currentColor;border-radius:1.5px;display:block}
+/* iOS 风格详情瓦片 */
+.ios-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ios-tile{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:11px 12px;min-height:96px;display:flex;flex-direction:column}
+.ios-tile .it-h{font-size:10px;opacity:.7;display:flex;align-items:center;gap:5px}
+.ios-tile .it-h svg{width:12px;height:12px;flex:none}
+.ios-tile .it-v{font-size:14px;font-weight:600;letter-spacing:normal;margin-top:6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.3}
+.ios-tile .it-s{font-size:9.5px;opacity:.65;margin-top:auto;line-height:1.4}
+.ios-rows div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:11.5px}
+.ios-rows div:last-child{border-bottom:0}
+.ios-rows b{font-weight:500;font-variant-numeric:tabular-nums}
+
+/* ============ iOS 27 / iPadOS 27：AQI 卡、三图标切换、逐时与 10 日预报就地重绘 ============ */
+/* 空气质量卡：等级标题 + 彩虹刻度条（白点）+ 说明 */
+.ios-aqi{padding:10px 16px}
+.ia-h{font-size:17px;font-weight:700;letter-spacing:.3px}
+.ia-scale{position:relative;height:5px;border-radius:5px;margin:10px 0 7px;background:linear-gradient(90deg,#00df78 0%,#8ee04a 12%,#f5e04a 25%,#ff9d3d 38%,#ff4d4d 52%,#e844b8 66%,#8b3fe0 80%,#7a2fd0 90%,#c0243c 100%)}
+.ia-scale i{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #14202e;transform:translate(-50%,-50%);box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+.ia-sub{font-size:11.5px;opacity:.92}
+.ia-note{font-size:8.5px;opacity:.45;margin-top:6px}
+.ios-zone{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:100%}
+.ios-hourly{position:relative;padding-top:13px;padding-bottom:12px;min-width:0;max-width:100%;overflow:hidden}
+.ih-head{padding-right:132px}
+.ih-title{font-size:15px;font-weight:600;letter-spacing:.2px}
+.ih-sub{font-size:10px;opacity:.65;margin-top:2px}
+/* 右上角三枚图标：无背景胶囊、无分隔线，仅以亮度区分激活项 */
+.ios-switch{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:2px;z-index:3}
+.ios-switch button{width:42px;height:30px;display:grid;place-items:center;border-radius:15px;opacity:.42;padding:0}
+.ios-switch button svg{width:19px;height:19px;display:block}
+.ios-switch button.on{opacity:1;background:none;box-shadow:none}
+.ih-body{margin-top:12px}
+/* 逐时列等分卡片宽度、固定不可横向拉动 */
+.ih-cols{display:flex;gap:0;width:100%;min-width:0;max-width:100%;overflow:hidden}
+.ih-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px}
+.ih-t{font-size:10px;opacity:.9;white-space:nowrap}
+.ih-ic{display:grid;place-items:center;height:26px;flex:none}
+.ih-ic svg{width:24px;height:24px;display:block;filter:drop-shadow(0 1px 3px rgba(0,0,0,.3))}
+.ih-pop{font-size:11px;font-weight:700;color:#4fc3f7;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}
+.ih-v{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ios-empty{font-size:10.5px;line-height:1.7;opacity:.8;padding:20px 4px;text-align:center}
+/* 降水视图：蓝色圆角强度块 + 虚线刻度与贯穿基线 + 水滴概率 */
+.ip-wrap{position:relative;min-width:0;max-width:100%}
+.ip-wrap .ih-col{gap:0;justify-content:flex-end;height:92px}
+.ip-ticks{width:44px;height:1px;border-top:1px dashed rgba(255,255,255,.4);margin-bottom:auto;margin-top:12px}
+.ip-blob{display:block;width:44px;border-radius:0 0 12px 12px;background:linear-gradient(180deg,#5bc8ff,#2196f3);border-top:2px dotted rgba(255,255,255,.7)}
+.ip-base{position:absolute;left:0;right:0;bottom:28px;border-top:1px dashed rgba(255,255,255,.35)}
+.ip-probs{margin-top:8px}
+.ip-probs .ih-col{height:20px;justify-content:center}
+.ip-p{display:flex;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ip-p svg{width:12px;height:12px;display:block}
+.ip-p svg path,.id-pop svg path{fill:#4fc3f7}
+/* 风视图：N 级数字 + 竖向虚线列 + 底部青绿色带 */
+.iw-wrap{position:relative;min-width:0;max-width:100%}
+.iw-cols .ih-col{gap:3px;justify-content:flex-start;height:98px;padding-top:12px;border-right:1px dashed rgba(255,255,255,.25)}
+.iw-cols .ih-col:last-child{border-right:0}
+.iw-lv{font-size:17px;font-weight:500;font-variant-numeric:tabular-nums}
+.iw-lu{font-size:9px;opacity:.6}
+.iw-band{height:6px;border-radius:6px;background:linear-gradient(90deg,#35d6d0,#4fe0a0 60%,#a8e063);position:relative;margin-top:4px}
+.iw-band i{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #16263a;transform:translate(-50%,-50%)}
+.iw-fill{height:44px;background:linear-gradient(180deg,rgba(53,214,208,.34),rgba(53,214,208,0))}
+/* 10 日预报卡（随视图切换重绘） */
+.ios-ten{padding-top:8px;padding-bottom:8px}
+.skin-iphone .ios-ten .w-frow,.skin-ipad .ios-ten .w-frow{min-height:46px}
+.skin-iphone .ios-ten .f-icon,.skin-ipad .ios-ten .f-icon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.ios-ten .f-icon small{font-size:8.5px;color:#4fc3f7;font-weight:600;line-height:1.1;white-space:nowrap}
+.skin-iphone .ios-ten .f-icon svg,.skin-ipad .ios-ten .f-icon svg{width:24px;height:24px}
+.skin-iphone .ios-ten .w-bar,.skin-ipad .ios-ten .w-bar{height:6px;background:transparent;border-radius:6px}
+.skin-iphone .ios-ten .w-bar i,.skin-ipad .ios-ten .w-bar i{background:linear-gradient(90deg,#3fd0c5,#a8e063);border-radius:6px;box-shadow:none}
+.skin-iphone .ios-ten .w-bar i b,.skin-ipad .ios-ten .w-bar i b{left:50%;width:8px;height:8px;background:#fff}
+.id-row{display:flex;align-items:center;gap:8px;min-height:34px;border-bottom:1px solid rgba(255,255,255,.1);font-size:11px}
+.id-row:last-of-type{border-bottom:0}
+.id-day{width:46px;flex:none;opacity:.95}
+.id-marks{flex:1;display:flex;align-items:flex-end;gap:2px;height:26px;min-width:0}
+.id-marks i{flex:1;min-width:0;background:rgba(255,255,255,.09);border-radius:3px 3px 0 0;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.id-marks i.cur{background:transparent;border:1.5px solid rgba(255,255,255,.8);border-bottom:0}
+.id-marks i b{display:block;width:100%;background:#4fc3f7;border-radius:3px}
+.id-amt{width:66px;flex:none;text-align:right;font-variant-numeric:tabular-nums;opacity:.8;font-size:10px}
+.id-pop{width:62px;flex:none;display:flex;align-items:center;justify-content:flex-end;gap:3px;font-variant-numeric:tabular-nums;color:#fff;font-size:11px;font-weight:500}
+.id-pop svg{width:13px;height:13px;display:block}
+.id-line{flex:1;min-width:0;height:26px;display:block;position:relative}
+.id-svg{width:100%;height:26px;display:block}
+.iw-box{position:absolute;left:44%;top:0;width:14%;height:100%;background:rgba(255,255,255,.09);border-radius:2px}
+.id-range{width:74px;flex:none;text-align:right;font-variant-numeric:tabular-nums;font-size:11px;opacity:.95}
+.id-note{font-size:8.5px;opacity:.5;line-height:1.5;margin-top:8px}
+.id-none{font-size:9.5px;opacity:.55}
+/* 底部：iOS 27 实机的地图/列表圆钮与页码胶囊已移除，避免出现深色横条遮挡预报内容 */
+/* iPadOS 27：边到边一体化布局；顶栏仅保留文字与图标，不加任何深色底 / 边框 / 模糊 */
+.ipad-bar{position:absolute;top:36px;left:0;right:0;height:38px;display:flex;align-items:center;gap:10px;padding:0 22px;z-index:8;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.ib-title{font-size:14px;font-weight:600}
+.ib-city{font-size:10px;opacity:.8;flex:1}
+.ib-btns{display:flex;gap:6px}
+.ib-btns i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:none;border:0}
+.ib-btns svg{width:13px;height:13px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.45))}
+
+/* ============ iPhone / iOS 天气 ============ */
+.skin-iphone .w-status{padding:14px 30px 0;height:52px;font-size:15px}
+.skin-iphone .w-body{padding:0 24px}
+.skin-iphone .bg-veil{background:linear-gradient(180deg,rgba(8,36,84,.42),rgba(10,45,95,.12) 40%,rgba(6,28,70,.3))}
+.skin-iphone .bg-glow{opacity:.3}
+.skin-iphone .w-city{font-size:34px;font-weight:400;text-align:center;margin-top:6px;text-shadow:0 2px 14px rgba(0,0,0,.15)}
+.skin-iphone .w-city-en{text-align:center;font-size:12px;opacity:.8}
+.skin-iphone .w-loc{justify-content:center;font-size:13px;opacity:.85}
+.skin-iphone .w-scroll{padding-bottom:56px}
+.skin-iphone .w-hero{text-align:center;padding:8px 0 20px}
+.skin-iphone .w-temp{font-size:72px;font-weight:100;letter-spacing:-2.5px;text-align:center;text-shadow:0 3px 20px rgba(0,0,0,.12)}
+.skin-iphone .w-temp sup{font-size:.42em;top:.12em}
+.skin-iphone .w-cond{justify-content:center;font-size:19px;font-weight:400;opacity:.95}
+.skin-iphone .w-hilo{text-align:center;font-size:16px;margin-top:2px}
+.skin-iphone .w-card{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.24);border-radius:20px;padding:14px 15px;margin-bottom:12px;backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 30px rgba(0,0,0,.12)}
+.skin-iphone .ios-hourly .ih-head{padding-right:140px}
+.skin-iphone .w-ctitle{opacity:.68;font-size:11px;text-transform:none;letter-spacing:.2px}
+.skin-iphone .w-frow{gap:10px;min-height:38px;font-size:14px}
+.skin-iphone .f-cond{display:none}
+.skin-iphone .f-pop{display:block}
+.skin-iphone .w-ctitle.sticky{position:sticky;top:0;z-index:3}
+.skin-iphone .f-lo{order:3;opacity:.75;width:40px}
+.skin-iphone .w-bar{order:4}
+.skin-iphone .f-hi{order:5;width:40px}
+.skin-iphone .f-icon{order:2;width:26px}
+.skin-iphone .f-day{order:1;width:44px;font-weight:400;font-size:14px}
+.skin-iphone .w-bar{height:4px;background:rgba(255,255,255,.22)}
+.skin-iphone .w-bar i{background:linear-gradient(90deg,#8ec5ff,#f5d06a,#ff9a4a)}
+.skin-iphone .w-metrics{gap:8px}
+.skin-iphone .metric{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);border-radius:14px}
+.skin-iphone .w-more{display:none}
+.skin-iphone .w-source{text-align:center;font-size:9px;opacity:.5;padding:4px 0 26px}
+.skin-iphone .w-actions{display:none}
+.skin-iphone .w-actions span:last-child{display:none}
+.skin-iphone .w-chips{justify-content:center}
+.skin-iphone .chip{background:rgba(255,255,255,.14)}
+.skin-iphone .w-life{display:none}
+
+/* ============ iPad / iPadOS 天气 ============ */
+.skin-ipad .w-status{padding:8px 22px 0;height:36px;font-size:12px}
+.skin-ipad .w-body{padding:0 26px}
+.skin-ipad .bg-veil{background:linear-gradient(120deg,rgba(8,30,72,.44),rgba(12,45,95,.18) 55%,rgba(6,26,66,.32))}
+.skin-ipad .w-scroll{overflow-y:auto;overflow-x:hidden;height:100%;padding-bottom:76px}
+.skin-ipad .w-pad{display:grid;grid-template-columns:0.92fr 1.08fr;gap:22px;height:auto;min-height:calc(100% - 36px);padding:54px 26px 24px;position:relative;z-index:4}
+.skin-ipad .w-left{display:flex;flex-direction:column;justify-content:flex-start;padding:8px 20px 20px 0;border-right:1px solid rgba(255,255,255,.16)}
+.skin-ipad .w-city{font-size:32px;font-weight:400}
+.skin-ipad .w-temp{font-size:92px;font-weight:100;letter-spacing:-4px;margin:8px 0 4px}
+.skin-ipad .w-cond{font-size:19px;font-weight:400}
+.skin-ipad .w-hilo{font-size:16px;margin-top:5px;opacity:.9}
+.skin-ipad .w-chips{margin-top:22px}
+.skin-ipad .chip{background:rgba(255,255,255,.14)}
+.skin-ipad .w-right{display:flex;flex-direction:column;gap:12px;min-width:0;overflow:visible}
+.skin-ipad .w-card{background:rgba(255,255,255,.19);border:1px solid rgba(255,255,255,.26);border-radius:18px;padding:13px 15px;margin:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 26px rgba(0,0,0,.16)}
+.skin-ipad .ios-switch{top:11px;right:11px}
+.skin-ipad .ih-head{padding-right:140px}
+.skin-ipad .ih-ic{height:22px}
+.skin-ipad .ih-ic svg{width:20px;height:20px}
+.skin-ipad .w-atmos{grid-template-columns:1fr;gap:9px}
+.skin-ipad .atmos-ring{margin-left:0}
+.skin-ipad .w-frow{min-height:31px;font-size:12px}
+.skin-ipad .f-cond{display:none}
+.skin-ipad .f-pop{display:block;width:30px;font-size:10px}
+.skin-ipad .f-lo{order:3;opacity:.75;width:38px}
+.skin-ipad .w-bar{order:4}
+.skin-ipad .f-hi{order:5;width:38px}
+.skin-ipad .f-icon{order:2;width:22px}
+.skin-ipad .f-icon svg{width:17px;height:17px}
+.skin-ipad .f-day{order:1;width:40px;font-weight:400}
+.skin-ipad .w-bar i{background:linear-gradient(90deg,#8ec5ff,#f5d06a,#ff9a4a)}
+.skin-ipad .metric{background:rgba(255,255,255,.1);border-radius:12px;padding:9px}
+.skin-ipad .w-ctitle{font-size:10.5px;margin-bottom:9px}
+.skin-ipad .w-more{display:none}
+.skin-ipad .w-source{text-align:center;font-size:9px;opacity:.5;padding-bottom:30px}
+.skin-ipad .w-hourly{padding-top:9px}
+.skin-ipad .hour{min-width:0;gap:5px;font-size:10px}
+.skin-ipad .hour svg{width:17px;height:17px}
+.skin-ipad .w-actions{top:38px;right:22px;font-size:18px}
+
+/* ============ 小米 / HyperOS 天气（参考样式一） ============ */
+.skin-xiaomi .w-status{padding:11px 24px 0;height:42px;font-size:14px}
+.skin-xiaomi .w-body{padding:0 24px}
+.skin-xiaomi .w-city{margin-top:76px;font-size:23px;font-weight:500}
+.skin-xiaomi .w-dots{margin-top:9px}
+.skin-xiaomi .w-temp{font-size:82px;font-weight:200;letter-spacing:-3.5px;margin:14px 0 4px -3px}
+.skin-xiaomi .w-temp sup{font-size:.3em;top:.18em;left:.04em}
+.skin-xiaomi .w-cond{font-size:16px;gap:14px;font-weight:400}
+.skin-xiaomi .w-cond .hl{font-size:15px}
+.skin-xiaomi .w-chips{margin-top:16px}
+.skin-xiaomi .chip{background:rgba(70,55,30,.42);border-radius:20px;padding:8px 14px}
+.skin-xiaomi .w-scroll{padding-bottom:0}
+.skin-xiaomi .w-fill{padding-bottom:96px}
+.skin-xiaomi .w-card{border-radius:26px;background:rgba(35,27,13,.5);padding:16px 18px 14px;margin-top:0}
+.skin-xiaomi .w-hourly-card{margin-bottom:16px}
+.skin-xiaomi .w-frow{min-height:48px;font-size:14px;gap:6px;border-bottom-color:rgba(255,255,255,.08)}
+.skin-xiaomi .f-day{width:38px}
+.skin-xiaomi .f-cond{width:66px;font-size:12.5px}
+.skin-xiaomi .f-icon{width:22px}
+.skin-xiaomi .f-icon svg{width:19px;height:19px}
+.skin-xiaomi .f-hi,.skin-xiaomi .f-lo{width:44px;font-size:13px}
+.skin-xiaomi .w-bar{min-width:28px}
+.skin-xiaomi .w-bar{height:5px;border-radius:5px;background:rgba(255,255,255,.2)}
+.skin-xiaomi .w-bar i{background:linear-gradient(90deg,#ffb64a,#ff8431)}
+.skin-xiaomi .w-more{background:rgba(255,255,255,.14);border-radius:16px;padding:14px;font-size:13.5px;margin-top:14px}
+.skin-xiaomi .w-actions{top:48px;right:16px}
+.skin-xiaomi .w-source{font-size:9px;opacity:.5}
+
+/* ============ 荣耀 / MagicOS 10 天气 ============ */
+.skin-honor{width:392px;height:850px;border-radius:44px}
+.skin-honor .screen{border-radius:36px}
+.skin-honor .w-bg{background:linear-gradient(180deg,rgba(8,52,112,.52),rgba(24,104,170,.3) 52%,rgba(150,205,235,.2)),linear-gradient(180deg,var(--sky1),var(--sky2) 52%,var(--sky3))}
+.skin-honor .bg-veil{background:linear-gradient(180deg,rgba(4,20,52,.34),transparent 42%,rgba(4,20,52,.24))}
+.skin-honor .bg-glow{opacity:.4}
+.skin-honor .w-status{padding:11px 24px 0;height:42px;font-size:14px}
+.skin-honor .w-body{padding:0 20px}
+.skin-honor .w-city{margin-top:64px;font-size:22px;font-weight:600}
+.skin-honor .w-city-en{font-size:11px}
+.skin-honor .w-gps{font-size:11px;margin-top:5px}
+.skin-honor .w-temp{font-size:78px;font-weight:200;letter-spacing:-3px;margin:12px 0 4px}
+.skin-honor .w-temp small{font-size:.2em}
+.skin-honor .w-cond{font-size:14.5px;gap:12px}
+.skin-honor .w-hilo{font-size:13px;opacity:.85}
+.skin-honor .w-chips{margin-top:12px}
+.skin-honor .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:7px 12px;font-size:11px}
+.skin-honor .w-card{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:15px;margin-bottom:11px;backdrop-filter:blur(18px)}
+.skin-honor .w-ctitle{font-size:11px;opacity:.75;margin-bottom:11px}
+.skin-honor .w-frow{min-height:40px;font-size:12.5px;gap:7px}
+.skin-honor .f-cond{display:none}
+.skin-honor .f-pop{display:block;width:30px;font-size:10px}
+.skin-honor .f-lo{order:3;width:42px;opacity:.75}
+.skin-honor .w-bar{order:4;height:5px;background:rgba(255,255,255,.26)}
+.skin-honor .w-bar i{background:linear-gradient(90deg,#66d8ff,#ffd166,#ff9552)}
+.skin-honor .f-hi{order:5;width:42px}
+.skin-honor .f-icon{order:2;width:22px}
+.skin-honor .f-icon svg{width:18px;height:18px}
+.skin-honor .f-day{order:1;width:42px}
+.skin-honor .w-hourly{border-top:0;padding-top:6px}
+.skin-honor .hour{min-width:0;font-size:11px}
+.skin-honor .hour svg{width:18px;height:18px}
+.skin-honor .w-actions{top:50px;right:20px;font-size:20px}
+.honor-menu{display:grid;grid-template-columns:repeat(2,4px);grid-template-rows:repeat(2,4px);gap:3px;align-content:center;justify-content:center}
+.honor-menu i{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.9}
+.skin-honor .w-more{background:rgba(255,255,255,.18);border-radius:18px;padding:13px;font-size:13px;margin-top:12px;border:1px solid rgba(255,255,255,.16)}
+.skin-honor .w-source{font-size:9px;opacity:.5}
+/* 空气质量 / 环境指数、生活指数四宫格、三页导航 */
+.ha-row{display:flex;gap:8px}
+.ha-row>div{flex:1;text-align:center;background:rgba(255,255,255,.11);border-radius:14px;padding:10px 3px}
+.ha-row span{display:block;font-size:9.5px;opacity:.72}
+.ha-row b{display:block;font-size:12px;font-weight:600;margin-top:4px}
+.ha-note{font-size:8.8px;opacity:.55;margin-top:9px;line-height:1.5}
+.honor-life{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.honor-life div{text-align:center;background:rgba(255,255,255,.11);border-radius:14px;padding:10px 2px}
+.honor-life span{display:block;font-size:9.5px;opacity:.72}
+.honor-life b{display:block;font-size:10.5px;font-weight:600;margin-top:5px;line-height:1.3}
+.honor-nav{display:flex;justify-content:center;gap:6px;margin:14px 0 4px}
+.honor-nav span{padding:6px 12px;border-radius:20px;font-size:10px;background:rgba(255,255,255,.1);opacity:.65}
+.honor-nav span.on{background:rgba(255,255,255,.28);opacity:1;font-weight:600}
+
+/* ============ vivo / OriginOS 天气 ============ */
+.skin-vivo .w-status{padding:11px 24px 0;height:42px;font-size:14px}
+.skin-vivo .w-body{padding:0 20px}
+.skin-vivo .w-city{margin-top:62px;font-size:20px;font-weight:600}
+.skin-vivo .w-gps{font-size:11px}
+.skin-vivo .w-temp{font-size:76px;font-weight:300;letter-spacing:-3px;margin:10px 0 2px}
+.skin-vivo .w-temp sup{font-size:.3em}
+.skin-vivo .w-temp small{font-size:.2em}
+.skin-vivo .w-cond{font-size:14px;gap:12px}
+.skin-vivo .w-card{background:rgba(18,26,52,.42);border-radius:24px;border:1px solid rgba(255,255,255,.13);padding:15px;margin-bottom:11px}
+.skin-vivo .w-metrics{gap:7px}
+.skin-vivo .metric{background:rgba(255,255,255,.09);border:0;border-radius:14px}
+.skin-vivo .w-frow{min-height:40px;font-size:12.5px}
+.skin-vivo .f-day{width:40px}
+.skin-vivo .f-cond{display:none}
+.skin-vivo .f-lo{order:3;width:44px;opacity:.7}
+.skin-vivo .w-bar{order:4}
+.skin-vivo .f-hi{order:5;width:44px}
+.skin-vivo .f-icon{order:2}
+.skin-vivo .w-bar i{background:linear-gradient(90deg,#7ab8ff,#ffd166,#ff9b52)}
+.skin-vivo .w-more{background:linear-gradient(90deg,rgba(120,170,255,.3),rgba(160,140,255,.28));border-radius:16px;font-size:13px;padding:13px;margin-top:4px}
+.skin-vivo .w-life div{background:rgba(255,255,255,.09)}
+.skin-vivo .w-actions{top:48px;right:16px;font-size:20px}
+.skin-vivo .w-source{font-size:9px;opacity:.5}
+.skin-vivo .w-chips{margin-top:10px}
+.skin-vivo .chip{background:rgba(255,255,255,.13);border:0}
+
+/* ============ OPPO / ColorOS 天气 ============ */
+.skin-oppo .w-status{padding:11px 25px 0;height:42px;font-size:14px}
+.skin-oppo .w-body{padding:0 22px}
+.skin-oppo .w-city{margin-top:66px;font-size:19px;font-weight:600}
+.skin-oppo .w-temp{font-size:78px;font-weight:300;letter-spacing:-3px;margin:6px 0 2px}
+.skin-oppo .w-temp sup{font-size:.32em}
+.skin-oppo .w-cond{font-size:14.5px;gap:12px}
+.skin-oppo .w-hilo{font-size:13px;opacity:.85}
+.skin-oppo .w-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:16px;margin-bottom:11px}
+.skin-oppo .w-metrics{grid-template-columns:repeat(2,1fr)}
+.skin-oppo .metric{background:rgba(255,255,255,.07);border:0;border-radius:14px}
+.skin-oppo .w-frow{min-height:41px;font-size:12.5px;gap:7px}
+.skin-oppo .f-day{width:40px}
+.skin-oppo .f-cond{width:62px;font-size:11.5px}
+.skin-oppo .f-hi,.skin-oppo .f-lo{width:45px;font-size:12.5px}
+.skin-oppo .w-bar{min-width:32px}
+.skin-oppo .w-bar i{background:linear-gradient(90deg,#62b6ff,#ffb44a)}
+.skin-oppo .w-more{background:rgba(255,255,255,.16);border-radius:18px;padding:13px;font-size:13px;margin-top:4px}
+.skin-oppo .w-hourly{border-top:0;padding-top:4px}
+.skin-oppo .hour{min-width:0}
+.skin-oppo .w-actions{top:48px;right:16px;font-size:20px}
+.skin-oppo .w-source{font-size:9px;opacity:.5}
+.skin-oppo .chip{background:rgba(255,255,255,.13);border:0}
+.skin-oppo .w-life{margin-top:0}
+
+/* ============ 三星 / One UI 7 天气 ============ */
+.skin-samsung{width:392px;height:852px;border-radius:42px}
+.skin-samsung .screen{border-radius:34px}
+.skin-samsung .w-bg{background:linear-gradient(180deg,#15224f 0%,#33519a 48%,#7fa6d8 100%)}
+.skin-samsung .bg-veil{background:linear-gradient(180deg,rgba(6,14,40,.36),transparent 42%,rgba(6,14,40,.3))}
+.skin-samsung .bg-glow{opacity:.34}
+.skin-samsung .w-status{padding:12px 26px 0;height:44px;font-size:14px}
+.skin-samsung .w-body{padding:0 20px}
+.skin-samsung .w-city{margin-top:66px;font-size:21px;font-weight:600;text-align:center}
+.skin-samsung .w-city-en{text-align:center}
+.skin-samsung .w-gps{justify-content:center;text-align:center;font-size:11px}
+.skin-samsung .w-temp{text-align:center;font-size:80px;font-weight:200;letter-spacing:-3px;margin:14px 0 2px}
+.skin-samsung .w-temp small{font-size:.2em}
+.skin-samsung .w-cond{justify-content:center;font-size:15px;gap:12px}
+.skin-samsung .w-hilo{font-size:13.5px}
+.skin-samsung .w-chips{justify-content:center;margin-top:12px}
+.skin-samsung .chip{background:rgba(255,255,255,.14);border:0;border-radius:18px}
+.skin-samsung .w-card{background:rgba(12,24,58,.34);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:16px;margin-bottom:12px}
+.skin-samsung .w-ctitle{font-size:11px;opacity:.75;margin-bottom:11px}
+.skin-samsung .w-frow{min-height:40px;font-size:12.5px;gap:7px}
+.skin-samsung .f-cond{display:none}
+.skin-samsung .f-pop{display:block;width:30px;font-size:10px}
+.skin-samsung .f-lo{order:3;width:42px;opacity:.75}
+.skin-samsung .w-bar{order:4}
+.skin-samsung .f-hi{order:5;width:42px}
+.skin-samsung .f-icon{order:2;width:22px}
+.skin-samsung .f-icon svg{width:18px;height:18px}
+.skin-samsung .f-day{order:1;width:42px}
+.skin-samsung .w-bar i{background:linear-gradient(90deg,#7fb0ff,#ffd270,#ff9552)}
+.skin-samsung .w-more{display:none}
+.skin-samsung .w-actions{top:50px;right:16px;font-size:20px}
+.skin-samsung .w-source{text-align:center;font-size:9px;opacity:.5}
+.skin-samsung .hour{min-width:0;gap:6px}
+
+/* One UI 7 活动预报 / 详细天气信息 */
+.w-activity{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.act{background:rgba(255,255,255,.09);border-radius:18px;padding:12px 7px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}
+.act-i{width:28px;height:28px;border-radius:50%;background:rgba(140,180,255,.22);display:grid;place-items:center}
+.act-i svg{width:16px;height:16px}
+.act b{font-size:12px;font-weight:600}
+.act small{font-size:9px;opacity:.72;line-height:1.4}
+.act-note{font-size:9.5px;opacity:.6;line-height:1.5;margin-top:11px}
+.w-sdetail div{display:grid;grid-template-columns:74px 1fr;gap:2px 10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.11)}
+.w-sdetail div:last-child{border-bottom:0}
+.w-sdetail b{font-size:11.5px;font-weight:500}
+.w-sdetail span{font-size:11.5px;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.w-sdetail small{grid-column:1/-1;font-size:9.5px;opacity:.6;line-height:1.4}
+.group i{font-style:normal;font-size:9px;opacity:.7;margin-left:5px;padding:1px 5px;border-radius:8px;background:rgba(255,255,255,.08)}
+
+/* ============ 提示气泡 ============ */
+.toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,20px);background:#1c2230;border:1px solid rgba(240,180,92,.4);color:#ffe6bd;padding:11px 20px;border-radius:12px;font-size:12px;box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 移动端图片保存浮层：长按保存 / 显式下载 */
+.save-sheet{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,7,12,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.save-sheet.on{display:flex}
+.save-sheet-inner{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:440px;width:100%}
+.save-sheet-tip{color:#ffe6bd;font-size:12px;text-align:center;line-height:1.6}
+.save-sheet img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:12px;box-shadow:0 16px 50px rgba(0,0,0,.6);-webkit-touch-callout:default}
+.save-sheet-btns{display:flex;gap:10px}
+.save-sheet-btns .tbtn{background:rgba(240,180,92,.16);border-color:rgba(240,180,92,.4);color:#ffe6bd}
+
+/* 跳转按钮：仅窄屏显示 */
+.jump-btn{display:none;align-items:center;gap:5px;padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:rgba(240,180,92,.12);color:var(--gold);font-size:11px;white-space:nowrap;flex:none}
+.jump-btn:hover{background:rgba(240,180,92,.2)}
+
+/* 中等宽度：压缩工具栏，避免挤压换行 */
+@media(max-width:1180px) and (min-width:821px){
+  .stage-bar{gap:8px;padding:0 14px}
+  .stage-bar h2{display:none}
+  .tbtn{padding:7px 9px;font-size:10.5px}
+}
+@media(max-width:1100px){
+  .panel{width:300px;padding:20px 16px}
+  .stage-bar{padding:0 16px}
+}
+/* 矮屏（横屏手机）：压缩顶栏与底栏 */
+@media(max-height:520px) and (min-width:821px){
+  .stage-bar{height:48px;padding:0 12px;gap:6px;flex-wrap:nowrap;overflow-x:auto}
+  .stage-bar h2,.stage-bar .crumb{display:none}
+  .stage-bar .pill{display:none}
+  .stage-bar .right{margin-left:auto;flex-wrap:nowrap;gap:5px}
+  .stage-foot{height:26px;font-size:9px}
+  .tbtn{padding:6px 9px;font-size:10px;white-space:nowrap;flex:none}
+}
+
+/* 窄屏：预览优先，上下堆叠，工具栏可横向滚动 */
+@media(max-width:820px){
+  body{overflow:auto}
+  .app{flex-direction:column;height:auto;min-height:100vh}
+  .stage{order:0;flex:none;width:100%;height:auto;min-height:0}
+  .stage-bar{position:sticky;top:0;height:auto;min-height:54px;flex-wrap:wrap;gap:8px;padding:9px 14px;z-index:20}
+  .stage-bar h2{font-size:12px}
+  .stage-bar .crumb,.stage-bar .pill{display:none}
+  .stage-bar .right{margin-left:auto;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+  .tbtn{padding:7px 10px;font-size:10.5px}
+  .jump-btn{display:inline-flex}
+  .canvas{height:min(78vh,760px);min-height:420px;padding:14px 10px}
+  .stage-foot{height:auto;min-height:34px;padding:8px 14px;font-size:9.5px;line-height:1.6;flex-wrap:wrap;gap:6px 12px;text-align:center}
+  .panel{order:1;width:100%;height:auto;max-height:none;border-right:0;border-top:1px solid var(--line);padding:18px 16px 26px}
+  .panel:before{display:none}
+  .jump-btn#toPreview{margin:0 0 14px}
+}
+@media(max-width:420px){
+  .stage-bar h2{display:none}
+  .stage-bar .right{width:100%;margin-left:0;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .stage-bar .right .tbtn{flex:none}
+  .skins{grid-template-columns:1fr 1fr}
+}
+
+/* 品牌化实心天气符号与状态栏网络标识 */
+.wx-sym{display:block;overflow:visible}
+.w-status .net{font-size:9px;opacity:.9;font-weight:600;letter-spacing:.2px}
+
+/* ---------- 品牌特色提示条 / 逐时降水概率 / One UI 8.5 标签栏 ---------- */
+.hour .hp{font-size:10px;color:#4fc3f7;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;margin-top:-2px}
+.wx-notice{display:flex;align-items:center;gap:9px;margin:12px 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.17);backdrop-filter:blur(10px)}
+.wx-notice svg{width:14px;height:14px;flex:none}
+.wx-notice b{font-size:12.5px;font-weight:600;white-space:nowrap}
+.wx-notice>span{font-size:11px;opacity:.8;min-width:0}
+.wx-notice.mi-now{padding:9px 12px;gap:10px}
+.wx-notice.oppo-tip b{display:flex;align-items:center;gap:5px}
+.wn-ic{width:26px;height:26px;flex:none;display:grid;place-items:center}
+.wn-ic svg{width:24px;height:24px}
+.wn-tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.wn-tx b,.wn-tx small{display:block}
+.wn-tx b{font-size:12px}
+.wn-tx small{font-size:9.5px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wn-go{font-size:20px;opacity:.6;line-height:1}
+/* ---------- 极端天气预警：保留各家真实结构，统一高度/圆角/阴影节奏 ---------- */
+.w-warn{--wc:#ef5a60;display:flex;align-items:center;margin:11px 0;position:relative;color:#fff;box-sizing:border-box;min-height:56px;border-radius:20px}
+.w-warn.lv-orange{--wc:#f0902f}
+.w-warn.lv-yellow{--wc:#eec02c}
+.w-warn.lv-blue{--wc:#5ea9ea}
+.w-warn svg{display:block}
+.wv-more{flex:none;font-size:9px;font-weight:700;line-height:1;padding:3px 5px;border-radius:7px;background:rgba(255,255,255,.2);color:inherit;opacity:.9}
+.mw .wv-more{background:rgba(255,255,255,.18);color:#fff}
+
+/* Apple 天气：顶部磨砂条，黄色三角 + 「机构 · x 小时前发布」+ chevron */
+.aw{gap:11px;padding:11px 14px;border-radius:20px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(18px) saturate(1.1);box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.aw-ic{width:26px;height:26px;flex:none;color:#ffd23f}
+.aw-ic svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.aw-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.aw-tx b{font-size:13px;font-weight:600;letter-spacing:.15px;line-height:1.25}
+.aw-tx span{font-size:10px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.aw-go{flex:none;font-size:20px;opacity:.38;line-height:1}
+
+/* 小米 HyperOS：白色圆角卡 + 圆形彩色图标 + 黑粗标题 + 「x 小时前更新」 */
+.mw{gap:12px;padding:11px 14px;border-radius:24px;background:rgba(38,29,14,.52);border:1px solid rgba(255,255,255,.12);box-shadow:0 4px 16px rgba(0,0,0,.16);backdrop-filter:blur(16px)}
+.mw-ic{width:31px;height:31px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--wc);color:#fff}
+.mw-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mw-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.5px}
+.mw-tx b{font-size:13px;font-weight:700;color:#fff;line-height:1.25}
+.mw-tx span{font-size:9.5px;color:rgba(255,255,255,.55);line-height:1.2}
+.mw-go{flex:none;display:flex;align-items:center;gap:1px;font-size:10px;color:rgba(255,255,255,.62);white-space:nowrap}
+.mw-go i{font-style:normal;font-size:15px;opacity:.4;line-height:1}
+
+/* 荣耀 MagicOS：卡片 + 圆角方形彩色图标块 + 发布时间 / 影响区域 */
+.hw{gap:12px;padding:11px 14px;border-radius:20px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);box-shadow:0 4px 16px rgba(0,0,0,.13)}
+.hw-ic{width:32px;height:32px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--wc);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.hw-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hw-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2.5px}
+.hw-tx b{font-size:13px;font-weight:700;line-height:1.25}
+.hw-tx span{font-size:9.5px;opacity:.62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hw-go{flex:none;font-size:18px;opacity:.35;line-height:1}
+
+/* vivo OriginOS：大圆角弹出卡 + 圆形图标 + 「详情」胶囊 */
+.vw{gap:12px;padding:12px 14px;border-radius:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.17);box-shadow:0 6px 20px rgba(0,0,0,.18);backdrop-filter:blur(16px)}
+.vw-ic{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--wc);color:#fff}
+.vw-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vw-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2.5px}
+.vw-tx b{font-size:13px;font-weight:700;line-height:1.25}
+.vw-tx span{font-size:9.5px;opacity:.62;line-height:1.3}
+.vw-go{flex:none;font-size:10px;font-weight:600;padding:5px 10px;border-radius:20px;background:rgba(255,255,255,.18);color:#fff;line-height:1.2}
+
+/* OPPO ColorOS：首页顶部彩色横幅，叠一层光影避免死板色块 */
+.ow{gap:10px;padding:10px 14px;border-radius:22px;background-image:linear-gradient(100deg,rgba(255,255,255,.12),rgba(255,255,255,0) 42%,rgba(0,0,0,.22));background-color:var(--wc);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.ow-ic{width:18px;height:18px;flex:none;opacity:.95}
+.ow-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ow b{flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ow-go{flex:none;font-size:17px;opacity:.75;line-height:1}
+.w-warn.lv-yellow.ow{color:#4a3600}
+.w-warn.lv-yellow.ow .ow-ic svg{stroke:#4a3600}
+
+/* Samsung One UI：模块卡自动置顶，toned 圆形图标 + 两行说明 + chevron */
+.sw{gap:12px;padding:12px 14px;border-radius:24px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);box-shadow:0 4px 16px rgba(0,0,0,.13)}
+.sw-ic{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.19);color:var(--wc)}
+.sw-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sw-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2.5px}
+.sw-tx b{font-size:13px;font-weight:700;line-height:1.25}
+.sw-tx p{font-size:9.5px;opacity:.62;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sw-go{flex:none;font-size:19px;opacity:.35;line-height:1}
+
+/* iPad 宽屏：地形比例更饱满，避免只压住底部一条 */
+.skin-ipad .bg-terrain{height:50%;opacity:.72;mix-blend-mode:soft-light;filter:blur(.4px) saturate(.85);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.12) 12%,rgba(0,0,0,.45) 28%,#000 48%,#000 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.12) 12%,rgba(0,0,0,.45) 28%,#000 48%,#000 100%)}
+/* 预警详情卡：科学详情模式下展示全部预警条目，与首屏横幅互补 */
+.warn-detail .wd-row{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-top:1px solid rgba(255,255,255,.09)}
+.warn-detail .wd-row:first-of-type{border-top:0;padding-top:4px}
+.warn-detail .wd-row>i{flex:none;width:7px;height:7px;border-radius:50%;margin-top:5px}
+.warn-detail .wd-row>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.warn-detail .wd-row b{font-size:12px;font-weight:700;line-height:1.3}
+.warn-detail .wd-row small{font-size:10px;line-height:1.45;opacity:.66}
+.warn-detail .wd-row>span{flex:none;font-size:9px;font-weight:700;line-height:1;padding:3px 5px;border-radius:6px;background:rgba(255,255,255,.16);opacity:.9}
+.warn-detail .wd-note{margin-top:8px;font-size:9.5px;line-height:1.4;opacity:.48}
+
+.sm-nav{display:flex;gap:4px;margin:14px 0 4px;padding:6px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14)}
+.sm-nav span{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 2px;border-radius:13px;font-size:10.5px;opacity:.72;white-space:nowrap}
+.sm-nav span svg{width:13px;height:13px}
+.sm-nav span.on{background:rgba(255,255,255,.22);opacity:1;font-weight:600}
